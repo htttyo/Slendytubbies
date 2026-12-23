@@ -5,246 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Slendytubbies 2D</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #050505;
-      font-family: 'Courier New', Courier, monospace;
-      color: #fff;
-      touch-action: none;
-    }
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    #ui {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      z-index: 10;
-      pointer-events: none;
-      text-shadow: 2px 2px 0 #000;
-    }
-    #ui h2 {
-      font-size: 20px;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-    }
-    .bar-wrap {
-      width: 160px;
-      height: 12px;
-      background: rgba(0,0,0,0.75);
-      border: 2px solid #fff;
-      margin-bottom: 6px;
-    }
-    #stamina-bar {
-      width: 100%;
-      height: 100%;
-      background: #4ade80;
-    }
-    #battery-bar {
-      width: 100%;
-      height: 100%;
-      background: #facc15;
-    }
-    #players-alive {
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-top: 4px;
-    }
-    #hint {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 10;
-      font-size: 12px;
-      text-align: right;
-      color: #aaa;
-      pointer-events: none;
-      text-shadow: 1px 1px 0 #000;
-    }
-    /* Bloody Alert Banner */
-    #caught-banner {
-      position: fixed;
-      top: 22%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 30;
-      pointer-events: none;
-      text-align: center;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-    #caught-banner.visible {
-      opacity: 1;
-    }
-    #caught-text {
-      font-family: 'Impact', 'Arial Black', sans-serif;
-      font-size: clamp(28px, 5vw, 54px);
-      letter-spacing: 3px;
-      color: #990000;
-      text-shadow:
-        0 2px 0 #3a0000,
-        0 5px 8px rgba(180, 0, 0, 0.95),
-        0 10px 14px rgba(120, 0, 0, 0.8),
-        2px 2px 2px #000,
-        -2px -2px 2px #000;
-      position: relative;
-    }
-    #caught-text::after {
-      content: "▾  ▾   ▾    ▾  ▾   ▾";
-      display: block;
-      font-size: 22px;
-      line-height: 8px;
-      color: #880000;
-      letter-spacing: 14px;
-      text-shadow: 0 4px 4px #2a0000;
-    }
-
-    /* Mobile Controls */
-    #joystick-zone {
-      position: fixed;
-      bottom: 24px;
-      left: 24px;
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    #joystick-knob {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.55);
-      border: 2px solid #fff;
-      transform: translate(0px, 0px);
-      pointer-events: none;
-    }
-    #mobile-buttons {
-      position: fixed;
-      bottom: 28px;
-      right: 24px;
-      display: flex;
-      gap: 14px;
-      z-index: 20;
-    }
-    .action-btn {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.15);
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      color: #fff;
-      font-family: inherit;
-      font-weight: bold;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .action-btn:active, .action-btn.active {
-      background: rgba(255, 255, 255, 0.4);
-    }
-
-    /* Overlay Screen */
-    #overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-    }
-    #overlay h1 {
-      font-size: clamp(32px, 6vw, 52px);
-      color: #dc2626;
-      margin-bottom: 12px;
-      letter-spacing: 3px;
-      text-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
-    }
-    #overlay p {
-      max-width: 480px;
-      margin-bottom: 24px;
-      line-height: 1.5;
-      color: #d1d5db;
-    }
-    #start-btn {
-      padding: 14px 36px;
-      font-size: 18px;
-      font-family: inherit;
-      font-weight: bold;
-      background: #fff;
-      color: #000;
-      border: none;
-      cursor: pointer;
-    }
-    #start-btn:hover {
-      background: #e5e7eb;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #050505; font-family: 'Courier New', monospace; color: #fff; touch-action: none; }
+    canvas { display: block; width: 100%; height: 100%; }
+    #ui { position: fixed; top: 14px; left: 14px; z-index: 10; pointer-events: none; text-shadow: 2px 2px 0 #000; }
+    #ui h2 { font-size: 20px; margin-bottom: 6px; }
+    .bar-wrap { width: 160px; height: 12px; background: rgba(0,0,0,0.75); border: 2px solid #fff; margin-bottom: 6px; }
+    #stamina-bar { width: 100%; height: 100%; background: #4ade80; }
+    #battery-bar { width: 100%; height: 100%; background: #facc15; }
+    #players-alive { font-size: 13px; color: #cbd5e1; margin-top: 4px; }
+    #caught-banner { position: fixed; top: 22%; left: 50%; transform: translate(-50%, -50%); z-index: 30; pointer-events: none; text-align: center; opacity: 0; transition: opacity 0.25s; }
+    #caught-banner.visible { opacity: 1; }
+    #caught-text { font-family: 'Impact', 'Arial Black', sans-serif; font-size: clamp(28px, 5vw, 54px); letter-spacing: 3px; color: #990000; text-shadow: 0 2px 0 #3a0000, 0 5px 8px rgba(180,0,0,0.95), 2px 2px 2px #000, -2px -2px 2px #000; }
+    #caught-text::after { content: "▾  ▾   ▾    ▾  ▾   ▾"; display: block; font-size: 22px; line-height: 8px; color: #880000; letter-spacing: 14px; }
+    #joystick-zone { position: fixed; bottom: 24px; left: 24px; width: 130px; height: 130px; border-radius: 50%; background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.35); z-index: 20; display: flex; align-items: center; justify-content: center; }
+    #joystick-knob { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,0.55); border: 2px solid #fff; pointer-events: none; }
+    #mobile-buttons { position: fixed; bottom: 28px; right: 24px; display: flex; gap: 14px; z-index: 20; }
+    .action-btn { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.45); color: #fff; font-weight: bold; font-size: 13px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .action-btn.active { background: rgba(255,255,255,0.4); }
+    #end-screen { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+    #end-title { font-size: 42px; margin-bottom: 14px; letter-spacing: 3px; }
+    #restart-btn { padding: 14px 36px; font-size: 18px; font-family: inherit; font-weight: bold; background: #fff; color: #000; border: none; cursor: pointer; margin-top: 16px; }
   </style>
 </head>
 <body>
-
   <div id="ui">
     <h2 id="custard-count">CUSTARDS: 0 / 6</h2>
-    <div style="font-size:11px; margin-bottom:2px;">STAMINA</div>
+    <div style="font-size:11px;">STAMINA</div>
     <div class="bar-wrap"><div id="stamina-bar"></div></div>
-    <div style="font-size:11px; margin-bottom:2px;">FLASHLIGHT</div>
+    <div style="font-size:11px;">FLASHLIGHT</div>
     <div class="bar-wrap"><div id="battery-bar"></div></div>
     <div id="players-alive">GUARDIANS ALIVE: 4</div>
   </div>
-
-  <div id="hint">
-    Desktop: WASD Move | Shift Sprint | F Flashlight<br/>
-    Mobile: Left Stick Move | Right Buttons Sprint & Light
-  </div>
-
-  <!-- Bloody Caught Alert -->
-  <div id="caught-banner">
-    <div id="caught-text">A PLAYER HAS BEEN CAUGHT</div>
-  </div>
-
-  <!-- Mobile Controls -->
-  <div id="joystick-zone">
-    <div id="joystick-knob"></div>
-  </div>
+  <div id="caught-banner"><div id="caught-text">A PLAYER HAS BEEN CAUGHT</div></div>
+  <div id="joystick-zone"><div id="joystick-knob"></div></div>
   <div id="mobile-buttons">
     <div class="action-btn" id="btn-light">LIGHT</div>
     <div class="action-btn" id="btn-sprint">SPRINT</div>
   </div>
-
-  <!-- Start / End Overlay -->
-  <div id="overlay">
-    <h1 id="overlay-title">SLENDYTUBBIES 2D</h1>
-    <p id="overlay-desc">Collect all 6 Tubby Custards across the Mainland and inside the Tubbytronic Superdome. Survive alongside other Guardians—and don't let Tinky Winky catch you.</p>
-    <button id="start-btn">PLAY</button>
+  <div id="end-screen">
+    <h1 id="end-title">YOU WERE CAUGHT</h1>
+    <p id="end-desc"></p>
+    <button id="restart-btn">PLAY AGAIN</button>
   </div>
-
   <canvas id="game"></canvas>
-
   <script>
     const canvas = document.getElementById('game');
     const ctx = canvas.getContext('2d');
-
     const darkCanvas = document.createElement('canvas');
     const darkCtx = darkCanvas.getContext('2d');
 
@@ -257,26 +64,16 @@
     window.addEventListener('resize', resize);
     resize();
 
-    // ==========================================
-    // WEB AUDIO SYNTHESIZER (Custom SFX!)
-    // ==========================================
-    let audioCtx = null;
-    let staticGain = null;
-    let noiseBuffer = null;
+    let audioCtx = null, staticGain = null, noiseBuffer = null;
 
     function initAudio() {
       if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-        // Reusable 2-second white noise buffer for static & grass footsteps
         const bufferSize = audioCtx.sampleRate * 2;
         noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const output = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          output[i] = Math.random() * 2 - 1;
-        }
+        for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
 
-        // Continuous proximity static noise loop
         const whiteNoise = audioCtx.createBufferSource();
         whiteNoise.buffer = noiseBuffer;
         whiteNoise.loop = true;
@@ -293,1261 +90,709 @@
         staticGain.connect(audioCtx.destination);
         whiteNoise.start(0);
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
-    // Flashlight click
     function playFlashlightClick() {
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(950, now);
       osc.frequency.exponentialRampToValueAtTime(220, now + 0.04);
       gain.gain.setValueAtTime(0.18, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.045);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.045);
     }
 
-    // Grass / Sand Rustle Footsteps
     function playFootstep(sprinting, onSand = false) {
       if (!audioCtx || !noiseBuffer) return;
       const now = audioCtx.currentTime;
       const duration = sprinting ? 0.075 : 0.095;
-
       const src = audioCtx.createBufferSource();
       src.buffer = noiseBuffer;
-      // Start at a random offset in the noise buffer so each step sounds organic
-      const offset = Math.random() * 1.5;
-
       const filter = audioCtx.createBiquadFilter();
       filter.type = 'bandpass';
-      // Higher crisp frequency for grass blades, slightly lower crunch for sand
-      const baseFreq = onSand ? 1350 : 2350;
-      filter.frequency.setValueAtTime(baseFreq + (Math.random() * 500 - 250), now);
+      filter.frequency.setValueAtTime((onSand ? 1350 : 2350) + (Math.random() * 500 - 250), now);
       filter.Q.value = onSand ? 1.8 : 2.6;
-
       const gain = audioCtx.createGain();
-      const peak = sprinting ? 0.16 : 0.10;
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(peak, now + 0.015);
+      gain.gain.linearRampToValueAtTime(sprinting ? 0.16 : 0.10, now + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-      src.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      src.start(now, offset, duration + 0.01);
+      src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+      src.start(now, Math.random() * 1.5, duration + 0.01);
       src.stop(now + duration + 0.01);
     }
 
-    // Metal Bowl Cling when picking up Custard
     function playCustardPickup() {
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
-
-      // High inharmonic partials that ring like a struck metal bowl
-      const partials = [
+      [
         { freq: 1840, gain: 0.22, decay: 0.55 },
         { freq: 2790, gain: 0.16, decay: 0.42 },
-{ freq: 4180, gain: 0.11, decay: 0.28 },
-{ freq: 5620, gain: 0.07, decay: 0.18 }
-];
-partials.forEach((p) => {
-const osc = audioCtx.createOscillator();
-const gain = audioCtx.createGain();
-osc.type = 'sine';
-osc.frequency.setValueAtTime(p.freq, now);
-// Tiny metallic pitch bend on impact
-osc.frequency.exponentialRampToValueAtTime(p.freq * 0.992, now + p.decay);
-gain.gain.setValueAtTime(0.001, now);
-gain.gain.linearRampToValueAtTime(p.gain, now + 0.004);
-gain.gain.exponentialRampToValueAtTime(0.0008, now + p.decay);
-osc.connect(gain);
-gain.connect(audioCtx.destination);
-osc.start(now);
-osc.stop(now + p.decay + 0.02);
-});
-}
-// Piercing Slendytubbies Scream when chased by Tinky Winky
-function playScream(volume = 0.36) {
-if (!audioCtx) return;
-const now = audioCtx.currentTime;
-const dur = 1.35;
-const osc1 = audioCtx.createOscillator();
-const osc2 = audioCtx.createOscillator();
-const vibrato = audioCtx.createOscillator();
-const vibratoGain = audioCtx.createGain();
-const filter = audioCtx.createBiquadFilter();
-const gain = audioCtx.createGain();
-osc1.type = 'sawtooth';
-osc2.type = 'square';
-// Rapid shriek pitch sweep
-osc1.frequency.setValueAtTime(860, now);
-osc1.frequency.linearRampToValueAtTime(1180, now + 0.15);
-osc1.frequency.exponentialRampToValueAtTime(420, now + dur);
-osc2.frequency.setValueAtTime(885, now);
-osc2.frequency.linearRampToValueAtTime(1140, now + 0.18);
-osc2.frequency.exponentialRampToValueAtTime(395, now + dur);
-// Vocal cord screech vibrato
-vibrato.type = 'sine';
-vibrato.frequency.value = 34;
-vibratoGain.gain.value = 28;
-vibrato.connect(vibratoGain);
-vibratoGain.connect(osc1.frequency);
-vibratoGain.connect(osc2.frequency);
-filter.type = 'bandpass';
-filter.frequency.setValueAtTime(1500, now);
-filter.Q.value = 1.2;
-gain.gain.setValueAtTime(0.001, now);
-gain.gain.linearRampToValueAtTime(volume, now + 0.04);
-gain.gain.setValueAtTime(volume * 0.9, now + 0.45);
-gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-osc1.connect(filter);
-osc2.connect(filter);
-filter.connect(gain);
-gain.connect(audioCtx.destination);
-osc1.start(now);
-osc2.start(now);
-vibrato.start(now);
-osc1.stop(now + dur + 0.02);
-osc2.stop(now + dur + 0.02);
-vibrato.stop(now + dur + 0.02);
-}
-function playCaughtAlert() {
-if (!audioCtx) return;
-playScream(0.24);
-const now = audioCtx.currentTime;
-const bass = audioCtx.createOscillator();
-const gain = audioCtx.createGain();
-bass.type = 'sawtooth';
-bass.frequency.setValueAtTime(95, now);
-bass.frequency.exponentialRampToValueAtTime(38, now + 0.9);
-gain.gain.setValueAtTime(0.3, now);
-gain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
-bass.connect(gain);
-gain.connect(audioCtx.destination);
-bass.start(now);
-bass.stop(now + 0.95);
-}
-// ==========================================
-// GAME STATE & ENTITIES
-// ==========================================
-let gameRunning = false;
-let mode = 'play'; // 'play' or 'dome_cutscene'
-let cutsceneTimer = 0;
-let domeCustardTaken = false;
-let caughtBannerTimer = 0;
-const WORLD_W = 1920;
-const WORLD_H = 1080;
-// Player (The Guardian)
-const player = {
-x: 490,
-y: 740,
-radius: 22,
-angle: 0,
-walkSpeed: 185,
-sprintSpeed: 310,
-stamina: 100,
-isSprinting: false,
-animTime: 0,
-stepTimer: 0,
-isMoving: false,
-flashlightOn: true,
-battery: 100,
-hatStyle: 'cow'
-};
-// NPC Guardians
-let npcs = [];
-// Enemy (Tinky Winky - Static pose glide, NO animation!)
-const tinky = {
-x: 1480,
-y: 200,
-radius: 24,
-baseSpeed: 120,
-active: false,
-chasingPlayer: false,
-screamCooldown: 0
-};
-// Map Landmarks (From your Mainland drawing)
-const cave = { x: 0, y: 0, w: 255, h: 345 };
-const superdome = {
-x: 115,
-y: 500,
-w: 335,
-h: 280,
-door: { x: 405, y: 695, w: 42, h: 75 }
-};
-const trees = [
-{ x: 545, y: 205, r: 42 },
-{ x: 705, y: 455, r: 42 },
-{ x: 745, y: 845, r: 42 },
-{ x: 985, y: 295, r: 42 },
-{ x: 995, y: 605, r: 42 },
-{ x: 1245, y: 155, r: 42 },
-{ x: 1295, y: 515, r: 42 },
-{ x: 1315, y: 865, r: 42 },
-{ x: 1585, y: 645, r: 42 }
-];
-let custards = [];
-function spawnNPCs() {
-npcs = [
-{
-x: 680, y: 310, radius: 22, angle: 0.4,
-walkSpeed: 145, sprintSpeed: 245, isSprinting: false,
-animTime: 0, isMoving: true, flashlightOn: true,
-alive: true, wanderTimer: 1.5, targetX: 900, targetY: 400,
-hatStyle: 'cow'
-},
-{
-x: 1120, y: 760, radius: 22, angle: -1.2,
-walkSpeed: 145, sprintSpeed: 245, isSprinting: false,
-animTime: 0, isMoving: true, flashlightOn: true,
-alive: true, wanderTimer: 2.2, targetX: 1450, targetY: 700,
-hatStyle: 'black'
-},
-{
-x: 1560, y: 480, radius: 22, angle: 2.5,
-walkSpeed: 145, sprintSpeed: 245, isSprinting: false,
-animTime: 0, isMoving: true, flashlightOn: true,
-alive: true, wanderTimer: 1.0, targetX: 1300, targetY: 350,
-hatStyle: 'none'
-}
-];
-}
-function resetGame() {
-mode = 'play';
-cutsceneTimer = 0;
-domeCustardTaken = false;
-caughtBannerTimer = 0;
-document.getElementById('caught-banner').classList.remove('visible');
-player.x = 495;
-player.y = 735;
-player.angle = 0;
-player.stamina = 100;
-player.battery = 100;
-player.flashlightOn = true;
-tinky.x = 1520;
-tinky.y = 180;
-tinky.active = false;
-tinky.chasingPlayer = false;
-tinky.screamCooldown = 0;
-spawnNPCs();
-// 5 Mainland custards matching your map + 1 Superdome cutscene custard = 6 total
-custards = [
-{ id: 1, location: 'mainland', x: 290, y: 255, collected: false },
-{ id: 2, location: 'mainland', x: 585, y: 345, collected: false },
-{ id: 3, location: 'mainland', x: 1300, y: 275, collected: false },
-{ id: 4, location: 'mainland', x: 995, y: 895, collected: false },
-{ id: 5, location: 'mainland', x: 1715, y: 830, collected: false },
-{ id: 6, location: 'dome', x: 0, y: 0, collected: false }
-];
-updateHUD();
-}
-// Input Handling
-const keys = {};
-window.addEventListener('keydown', (e) => {
-keys[e.code] = true;
-if (e.code === 'KeyF' && gameRunning && mode === 'play') {
-toggleFlashlight();
-}
-});
-window.addEventListener('keyup', (e) => {
-keys[e.code] = false;
-});
-let usingTouch = false;
-window.addEventListener('mousemove', (e) => {
-if (usingTouch || !gameRunning || mode !== 'play') return;
-const dx = e.clientX - canvas.width / 2;
-const dy = e.clientY - canvas.height / 2;
-player.angle = Math.atan2(dy, dx);
-});
-function toggleFlashlight() {
-if (player.battery > 0) {
-player.flashlightOn = !player.flashlightOn;
-playFlashlightClick();
-}
-}
-// Mobile Virtual Joystick
-const joyZone = document.getElementById('joystick-zone');
-const joyKnob = document.getElementById('joystick-knob');
-let joyActive = false;
-let joyVec = { x: 0, y: 0 };
-function handleJoystick(touch) {
-const rect = joyZone.getBoundingClientRect();
-const centerX = rect.left + rect.width / 2;
-const centerY = rect.top + rect.height / 2;
-const maxDist = rect.width / 2 - 10;
-let dx = touch.clientX - centerX;
-let dy = touch.clientY - centerY;
-const dist = Math.hypot(dx, dy);
-if (dist > maxDist) {
-dx = (dx / dist) * maxDist;
-dy = (dy / dist) * maxDist;
-}
-joyKnob.style.transform = translate(${dx}px, ${dy}px);
-joyVec.x = dx / maxDist;
-joyVec.y = dy / maxDist;
-if (dist > 8 && mode === 'play') {
-player.angle = Math.atan2(dy, dx);
-}
-}
-joyZone.addEventListener('touchstart', (e) => {
-e.preventDefault();
-usingTouch = true;
-joyActive = true;
-handleJoystick(e.changedTouches[0]);
-}, { passive: false });
-joyZone.addEventListener('touchmove', (e) => {
-e.preventDefault();
-if (!joyActive) return;
-handleJoystick(e.changedTouches[0]);
-}, { passive: false });
-const resetJoy = (e) => {
-e.preventDefault();
-joyActive = false;
-joyVec = { x: 0, y: 0 };
-joyKnob.style.transform = translate(0px, 0px);
-};
-joyZone.addEventListener('touchend', resetJoy);
-joyZone.addEventListener('touchcancel', resetJoy);
-// Mobile Action Buttons
-const btnLight = document.getElementById('btn-light');
-const btnSprint = document.getElementById('btn-sprint');
-let mobileSprinting = false;
-btnLight.addEventListener('touchstart', (e) => {
-e.preventDefault();
-usingTouch = true;
-if (mode === 'play') toggleFlashlight();
-});
-btnLight.addEventListener('click', () => {
-if (!usingTouch && mode === 'play') toggleFlashlight();
-});
-btnSprint.addEventListener('touchstart', (e) => {
-e.preventDefault();
-usingTouch = true;
-mobileSprinting = true;
-btnSprint.classList.add('active');
-});
-btnSprint.addEventListener('touchend', (e) => {
-e.preventDefault();
-mobileSprinting = false;
-btnSprint.classList.remove('active');
-});
-// Start Button
-document.getElementById('start-btn').addEventListener('click', () => {
-initAudio();
-resetGame();
-document.getElementById('overlay').style.display = 'none';
-gameRunning = true;
-lastTime = performance.now();
-requestAnimationFrame(loop);
-});
-function triggerCaughtAlert() {
-caughtBannerTimer = 3.5;
-document.getElementById('caught-banner').classList.add('visible');
-playCaughtAlert();
-updateHUD();
-}
-function endGame(won) {
-gameRunning = false;
-if (staticGain && audioCtx) {
-staticGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
-}
-const overlay = document.getElementById('overlay');
-const title = document.getElementById('overlay-title');
-const desc = document.getElementById('overlay-desc');
-const btn = document.getElementById('start-btn');
-overlay.style.display = 'flex';
-if (won) {
-title.textContent = 'YOU SURVIVED!';
-title.style.color = '#4ade80';
-desc.textContent = 'You collected all 6 Tubby Custards and escaped Tinky Winky!';
-} else {
-title.textContent = 'YOU WERE CAUGHT';
-title.style.color = '#dc2626';
-desc.textContent = 'Tinky Winky caught you in the dark...';
-}
-btn.textContent = 'PLAY AGAIN';
-}
-function updateHUD() {
-const count = custards.filter(c => c.collected).length;
-const aliveNPCs = npcs.filter(n => n.alive).length;
-document.getElementById('custard-count').textContent = CUSTARDS: ${count} / ${custards.length};
-document.getElementById('players-alive').textContent = GUARDIANS ALIVE: ${aliveNPCs + 1};
-}
-// Collision Helpers
-function circleRectCollide(cx, cy, cr, rx, ry, rw, rh) {
-const closestX = Math.max(rx, Math.min(cx, rx + rw));
-const closestY = Math.max(ry, Math.min(cy, ry + rh));
-const dx = cx - closestX;
-const dy = cy - closestY;
-return (dx * dx + dy * dy) < (cr * cr);
-}
-function resolveCircleRect(ent, rx, ry, rw, rh) {
-const closestX = Math.max(rx, Math.min(ent.x, rx + rw));
-const closestY = Math.max(ry, Math.min(ent.y, ry + rh));
-const dx = ent.x - closestX;
-const dy = ent.y - closestY;
-const dist = Math.hypot(dx, dy);
-if (dist < ent.radius) {
-if (dist === 0) {
-ent.x += ent.radius;
-} else {
-const overlap = ent.radius - dist;
-ent.x += (dx / dist) * overlap;
-ent.y += (dy / dist) * overlap;
-}
-}
-}
-function resolveCircleCircle(ent, cx, cy, cr) {
-const dx = ent.x - cx;
-const dy = ent.y - cy;
-const dist = Math.hypot(dx, dy);
-const minDist = ent.radius + cr;
-if (dist < minDist && dist > 0) {
-const overlap = minDist - dist;
-ent.x += (dx / dist) * overlap;
-ent.y += (dy / dist) * overlap;
-}
-}
-function applyWorldCollisions(ent) {
-ent.x = Math.max(ent.radius, Math.min(1805 - ent.radius, ent.x));
-ent.y = Math.max(ent.radius, Math.min(WORLD_H - ent.radius, ent.y));
-resolveCircleRect(ent, cave.x, cave.y, cave.w, cave.h);
-resolveCircleRect(ent, superdome.x, superdome.y, superdome.w, superdome.h);
-for (const t of trees) {
-resolveCircleCircle(ent, t.x, t.y + 38, 12);
-}
-}
-// ==========================================
-// MAIN UPDATE LOOP
-// ==========================================
-function update(dt) {
-if (caughtBannerTimer > 0) {
-caughtBannerTimer -= dt;
-if (caughtBannerTimer <= 0) {
-document.getElementById('caught-banner').classList.remove('visible');
-}
-}
-// ------------------------------------------
-// TUBBYTRONIC SUPERDOME CUTSCENE MODE
-// ------------------------------------------
-if (mode === 'dome_cutscene') {
-cutsceneTimer += dt;
-if (staticGain && audioCtx) {
-staticGain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.1);
-}
-// At 1.6s, Guardian grabs the custard bowl (Metal cling SFX!)
-if (cutsceneTimer >= 1.6 && !domeCustardTaken) {
-domeCustardTaken = true;
-const domeCustard = custards.find(c => c.location === 'dome');
-if (domeCustard && !domeCustard.collected) {
-domeCustard.collected = true;
-tinky.active = true;
-playCustardPickup();
-updateHUD();
-}
-}
-// At 3.2s, cutscene finishes and returns to Mainland outside door
-if (cutsceneTimer >= 3.2) {
-mode = 'play';
-player.x = superdome.door.x + superdome.door.w + 34;
-player.y = superdome.door.y + superdome.door.h / 2;
-player.angle = 0;
-if (custards.filter(c => c.collected).length === custards.length) {
-endGame(true);
-}
-}
-return;
-}
-// ------------------------------------------
-// NORMAL PLAYABLE MAINLAND MODE
-// ------------------------------------------
-let moveX = 0;
-let moveY = 0;
-if (keys['KeyW'] || keys['ArrowUp']) moveY -= 1;
+        { freq: 4180, gain: 0.11, decay: 0.28 },
+        { freq: 5620, gain: 0.07, decay: 0.18 }
+      ].forEach((p) => {
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(p.freq, now);
+        osc.frequency.exponentialRampToValueAtTime(p.freq * 0.992, now + p.decay);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(p.gain, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + p.decay);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + p.decay + 0.02);
+      });
+    }
+
+    function playScream(volume = 0.36) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime, dur = 1.35;
+      const osc1 = audioCtx.createOscillator(), osc2 = audioCtx.createOscillator();
+      const vibrato = audioCtx.createOscillator(), vibratoGain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
+
+      osc1.type = 'sawtooth'; osc2.type = 'square';
+      osc1.frequency.setValueAtTime(860, now);
+      osc1.frequency.linearRampToValueAtTime(1180, now + 0.15);
+      osc1.frequency.exponentialRampToValueAtTime(420, now + dur);
+
+      osc2.frequency.setValueAtTime(885, now);
+      osc2.frequency.linearRampToValueAtTime(1140, now + 0.18);
+      osc2.frequency.exponentialRampToValueAtTime(395, now + dur);
+
+      vibrato.type = 'sine'; vibrato.frequency.value = 34; vibratoGain.gain.value = 28;
+      vibrato.connect(vibratoGain);
+      vibratoGain.connect(osc1.frequency);
+      vibratoGain.connect(osc2.frequency);
+
+      filter.type = 'bandpass'; filter.frequency.setValueAtTime(1500, now); filter.Q.value = 1.2;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.04);
+      gain.gain.setValueAtTime(volume * 0.9, now + 0.45);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      osc1.connect(filter); osc2.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+      osc1.start(now); osc2.start(now); vibrato.start(now);
+      osc1.stop(now + dur + 0.02); osc2.stop(now + dur + 0.02); vibrato.stop(now + dur + 0.02);
+    }
+
+    function playCaughtAlert() {
+      if (!audioCtx) return;
+      playScream(0.24);
+      const now = audioCtx.currentTime;
+      const bass = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      bass.type = 'sawtooth';
+      bass.frequency.setValueAtTime(95, now);
+      bass.frequency.exponentialRampToValueAtTime(38, now + 0.9);
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+      bass.connect(gain); gain.connect(audioCtx.destination);
+      bass.start(now); bass.stop(now + 0.95);
+    }
+    let gameRunning = true;
+    let mode = 'play';
+    let cutsceneTimer = 0;
+    let domeCustardTaken = false;
+    let caughtBannerTimer = 0;
+
+    const WORLD_W = 1920;
+    const WORLD_H = 1080;
+
+    const player = {
+      x: 495, y: 735, radius: 22, angle: 0,
+      walkSpeed: 185, sprintSpeed: 310, stamina: 100,
+      isSprinting: false, animTime: 0, stepTimer: 0,
+      isMoving: false, flashlightOn: true, battery: 100,
+      hatStyle: 'cow'
+    };
+
+    let npcs = [];
+    const tinky = {
+      x: 1520, y: 180, radius: 24,
+      baseSpeed: 120, active: false,
+      chasingPlayer: false, screamCooldown: 0
+    };
+
+    const cave = { x: 0, y: 0, w: 255, h: 345 };
+    const superdome = {
+      x: 115, y: 500, w: 335, h: 280,
+      door: { x: 405, y: 695, w: 42, h: 75 }
+    };
+
+    const trees = [
+      { x: 545, y: 205, r: 42 }, { x: 705, y: 455, r: 42 }, { x: 745, y: 845, r: 42 },
+      { x: 985, y: 295, r: 42 }, { x: 995, y: 605, r: 42 }, { x: 1245, y: 155, r: 42 },
+      { x: 1295, y: 515, r: 42 }, { x: 1315, y: 865, r: 42 }, { x: 1585, y: 645, r: 42 }
+    ];
+
+    let custards = [];
+
+    function spawnNPCs() {
+      npcs = [
+        { x: 680, y: 310, radius: 22, angle: 0.4, walkSpeed: 145, sprintSpeed: 245, isSprinting: false, animTime: 0, isMoving: true, alive: true, wanderTimer: 1.5, targetX: 900, targetY: 400, hatStyle: 'cow' },
+        { x: 1120, y: 760, radius: 22, angle: -1.2, walkSpeed: 145, sprintSpeed: 245, isSprinting: false, animTime: 0, isMoving: true, alive: true, wanderTimer: 2.2, targetX: 1450, targetY: 700, hatStyle: 'black' },
+        { x: 1560, y: 480, radius: 22, angle: 2.5, walkSpeed: 145, sprintSpeed: 245, isSprinting: false, animTime: 0, isMoving: true, alive: true, wanderTimer: 1.0, targetX: 1300, targetY: 350, hatStyle: 'none' }
+      ];
+    }
+
+    function resetGame() {
+      mode = 'play';
+      cutsceneTimer = 0;
+      domeCustardTaken = false;
+      caughtBannerTimer = 0;
+      document.getElementById('caught-banner').classList.remove('visible');
+      document.getElementById('end-screen').style.display = 'none';
+
+      player.x = 495; player.y = 735; player.angle = 0;
+      player.stamina = 100; player.battery = 100; player.flashlightOn = true;
+
+      tinky.x = 1520; tinky.y = 180;
+      tinky.active = false; tinky.chasingPlayer = false; tinky.screamCooldown = 0;
+
+      spawnNPCs();
+
+      custards = [
+        { id: 1, location: 'mainland', x: 290, y: 255, collected: false },
+        { id: 2, location: 'mainland', x: 585, y: 345, collected: false },
+        { id: 3, location: 'mainland', x: 1300, y: 275, collected: false },
+        { id: 4, location: 'mainland', x: 995, y: 895, collected: false },
+        { id: 5, location: 'mainland', x: 1715, y: 830, collected: false },
+        { id: 6, location: 'dome', x: 0, y: 0, collected: false }
+      ];
+      updateHUD();
+    }
+
+    // Unlock Web Audio on first tap or keypress
+    window.addEventListener('pointerdown', initAudio, { once: true });
+    window.addEventListener('keydown', initAudio, { once: true });
+
+    const keys = {};
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if (e.code === 'KeyF' && gameRunning && mode === 'play') toggleFlashlight();
+    });
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    let usingTouch = false;
+    window.addEventListener('mousemove', (e) => {
+      if (usingTouch || !gameRunning || mode !== 'play') return;
+      player.angle = Math.atan2(e.clientY - canvas.height / 2, e.clientX - canvas.width / 2);
+    });
+
+    function toggleFlashlight() {
+      initAudio();
+      if (player.battery > 0) {
+        player.flashlightOn = !player.flashlightOn;
+        playFlashlightClick();
+      }
+    }
+
+    const joyZone = document.getElementById('joystick-zone');
+    const joyKnob = document.getElementById('joystick-knob');
+    let joyActive = false, joyVec = { x: 0, y: 0 };
+
+    function handleJoystick(touch) {
+      const rect = joyZone.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const maxDist = rect.width / 2 - 10;
+      let dx = touch.clientX - centerX;
+      let dy = touch.clientY - centerY;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxDist) { dx = (dx / dist) * maxDist; dy = (dy / dist) * maxDist; }
+      joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+      joyVec.x = dx / maxDist;
+      joyVec.y = dy / maxDist;
+      if (dist > 8 && mode === 'play') player.angle = Math.atan2(dy, dx);
+    }
+
+    joyZone.addEventListener('touchstart', (e) => {
+      e.preventDefault(); initAudio(); usingTouch = true; joyActive = true;
+      handleJoystick(e.changedTouches[0]);
+    }, { passive: false });
+
+    joyZone.addEventListener('touchmove', (e) => {
+      e.preventDefault(); if (joyActive) handleJoystick(e.changedTouches[0]);
+    }, { passive: false });
+
+    const resetJoy = (e) => {
+      e.preventDefault(); joyActive = false; joyVec = { x: 0, y: 0 };
+      joyKnob.style.transform = `translate(0px, 0px)`;
+    };
+    joyZone.addEventListener('touchend', resetJoy);
+    joyZone.addEventListener('touchcancel', resetJoy);
+
+    const btnLight = document.getElementById('btn-light');
+    const btnSprint = document.getElementById('btn-sprint');
+    let mobileSprinting = false;
+
+    btnLight.addEventListener('touchstart', (e) => {
+      e.preventDefault(); usingTouch = true;
+      if (mode === 'play') toggleFlashlight();
+    });
+    btnLight.addEventListener('click', () => { if (!usingTouch && mode === 'play') toggleFlashlight(); });
+
+    btnSprint.addEventListener('touchstart', (e) => {
+      e.preventDefault(); initAudio(); usingTouch = true;
+      mobileSprinting = true; btnSprint.classList.add('active');
+    });
+    btnSprint.addEventListener('touchend', (e) => {
+      e.preventDefault(); mobileSprinting = false; btnSprint.classList.remove('active');
+    });
+
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      initAudio(); resetGame(); gameRunning = true;
+      lastTime = performance.now(); requestAnimationFrame(loop);
+    });
+
+    function triggerCaughtAlert() {
+      caughtBannerTimer = 3.5;
+      document.getElementById('caught-banner').classList.add('visible');
+      playCaughtAlert();
+      updateHUD();
+    }
+
+    function endGame(won) {
+      gameRunning = false;
+      if (staticGain && audioCtx) staticGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
+      const endScreen = document.getElementById('end-screen');
+      const title = document.getElementById('end-title');
+      const desc = document.getElementById('end-desc');
+      endScreen.style.display = 'flex';
+      if (won) {
+        title.textContent = 'YOU SURVIVED!'; title.style.color = '#4ade80';
+        desc.textContent = 'You collected all 6 Tubby Custards and escaped Tinky Winky!';
+      } else {
+        title.textContent = 'YOU WERE CAUGHT'; title.style.color = '#dc2626';
+        desc.textContent = 'Tinky Winky caught you in the dark...';
+      }
+    }
+
+    function updateHUD() {
+      const count = custards.filter(c => c.collected).length;
+      const aliveNPCs = npcs.filter(n => n.alive).length;
+      document.getElementById('custard-count').textContent = `CUSTARDS: ${count} / ${custards.length}`;
+      document.getElementById('players-alive').textContent = `GUARDIANS ALIVE: ${aliveNPCs + 1}`;
+    }
+
+    function circleRectCollide(cx, cy, cr, rx, ry, rw, rh) {
+      const closestX = Math.max(rx, Math.min(cx, rx + rw));
+      const closestY = Math.max(ry, Math.min(cy, ry + rh));
+      return ((cx - closestX) ** 2 + (cy - closestY) ** 2) < (cr * cr);
+    }
+
+    function resolveCircleRect(ent, rx, ry, rw, rh) {
+      const closestX = Math.max(rx, Math.min(ent.x, rx + rw));
+      const closestY = Math.max(ry, Math.min(ent.y, ry + rh));
+      const dx = ent.x - closestX, dy = ent.y - closestY;
+      const dist = Math.hypot(dx, dy);
+      if (dist < ent.radius) {
+        if (dist === 0) ent.x += ent.radius;
+        else { ent.x += (dx / dist) * (ent.radius - dist); ent.y += (dy / dist) * (ent.radius - dist); }
+      }
+    }
+
+    function resolveCircleCircle(ent, cx, cy, cr) {
+      const dx = ent.x - cx, dy = ent.y - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist < ent.radius + cr && dist > 0) {
+        const overlap = (ent.radius + cr) - dist;
+        ent.x += (dx / dist) * overlap; ent.y += (dy / dist) * overlap;
+      }
+    }
+
+    function applyWorldCollisions(ent) {
+      ent.x = Math.max(ent.radius, Math.min(1805 - ent.radius, ent.x));
+      ent.y = Math.max(ent.radius, Math.min(WORLD_H - ent.radius, ent.y));
+      resolveCircleRect(ent, cave.x, cave.y, cave.w, cave.h);
+      resolveCircleRect(ent, superdome.x, superdome.y, superdome.w, superdome.h);
+      for (const t of trees) resolveCircleCircle(ent, t.x, t.y + 38, 12);
+    }
+
+    function update(dt) {
+      if (caughtBannerTimer > 0) {
+        caughtBannerTimer -= dt;
+        if (caughtBannerTimer <= 0) document.getElementById('caught-banner').classList.remove('visible');
+      }
+
+      if (mode === 'dome_cutscene') {
+        cutsceneTimer += dt;
+        if (staticGain && audioCtx) staticGain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.1);
+        if (cutsceneTimer >= 1.6 && !domeCustardTaken) {
+          domeCustardTaken = true;
+          const dc = custards.find(c => c.location === 'dome');
+          if (dc && !dc.collected) {
+            dc.collected = true; tinky.active = true; playCustardPickup(); updateHUD();
+          }
+        }
+        if (cutsceneTimer >= 3.2) {
+          mode = 'play';
+          player.x = superdome.door.x + superdome.door.w + 34;
+          player.y = superdome.door.y + superdome.door.h / 2;
+          player.angle = 0;
+          if (custards.filter(c => c.collected).length === custards.length) endGame(true);
+        }
+        return;
+      }
+
+      let moveX = 0, moveY = 0;
+      if (keys['KeyW'] || keys['ArrowUp']) moveY -= 1;
 if (keys['KeyS'] || keys['ArrowDown']) moveY += 1;
 if (keys['KeyA'] || keys['ArrowLeft']) moveX -= 1;
 if (keys['KeyD'] || keys['ArrowRight']) moveX += 1;
-if (joyActive) {
-moveX = joyVec.x;
-moveY = joyVec.y;
-} else if (moveX !== 0 || moveY !== 0) {
-const len = Math.hypot(moveX, moveY);
-moveX /= len;
-moveY /= len;
+if (joyActive) { moveX = joyVec.x; moveY = joyVec.y; }
+else if (moveX !== 0 || moveY !== 0) {
+const len = Math.hypot(moveX, moveY); moveX /= len; moveY /= len;
 }
 player.isMoving = Math.hypot(moveX, moveY) > 0.05;
-// Sprinting & Stamina
 const wantsSprint = (keys['ShiftLeft'] || keys['ShiftRight'] || mobileSprinting) && player.isMoving;
 if (wantsSprint && player.stamina > 0) {
-player.isSprinting = true;
-player.stamina = Math.max(0, player.stamina - 28 * dt);
+player.isSprinting = true; player.stamina = Math.max(0, player.stamina - 28 * dt);
 } else {
-player.isSprinting = false;
-player.stamina = Math.min(100, player.stamina + 16 * dt);
+player.isSprinting = false; player.stamina = Math.min(100, player.stamina + 16 * dt);
 }
 const speed = player.isSprinting ? player.sprintSpeed : player.walkSpeed;
 player.x += moveX * speed * dt;
 player.y += moveY * speed * dt;
-// Guardian Walk / Sprint Animation & Grass Footstep Audio
 if (player.isMoving) {
-const animRate = player.isSprinting ? 14 : 8;
-player.animTime += dt * animRate;
+player.animTime += dt * (player.isSprinting ? 14 : 8);
 player.stepTimer -= dt * (player.isSprinting ? 1.65 : 1.0);
 if (player.stepTimer <= 0) {
-const onBeachSand = player.x >= 1660;
-playFootstep(player.isSprinting, onBeachSand);
+playFootstep(player.isSprinting, player.x >= 1660);
 player.stepTimer = 0.42;
 }
-} else {
-player.animTime = 0;
-player.stepTimer = 0.08;
-}
-// Flashlight Battery
+} else { player.animTime = 0; player.stepTimer = 0.08; }
 if (player.flashlightOn) {
 player.battery = Math.max(0, player.battery - 2.0 * dt);
-if (player.battery === 0) {
-player.flashlightOn = false;
-playFlashlightClick();
-}
-} else {
-player.battery = Math.min(100, player.battery + 1.6 * dt);
-}
+if (player.battery === 0) { player.flashlightOn = false; playFlashlightClick(); }
+} else { player.battery = Math.min(100, player.battery + 1.6 * dt); }
 document.getElementById('stamina-bar').style.width = ${player.stamina}%;
 document.getElementById('battery-bar').style.width = ${player.battery}%;
 applyWorldCollisions(player);
-// Check Entering Tubbytronic Superdome -> Trigger Cutscene!
 const domeCustard = custards.find(c => c.location === 'dome');
-if (
-domeCustard &&
-!domeCustard.collected &&
-circleRectCollide(
-player.x, player.y, player.radius + 6,
-superdome.door.x, superdome.door.y, superdome.door.w, superdome.door.h
-)
-) {
-mode = 'dome_cutscene';
-cutsceneTimer = 0;
-playFootstep(false, false);
-return;
+if (domeCustard && !domeCustard.collected && circleRectCollide(player.x, player.y, player.radius + 6, superdome.door.x, superdome.door.y, superdome.door.w, superdome.door.h)) {
+mode = 'dome_cutscene'; cutsceneTimer = 0; playFootstep(false, false); return;
 }
-// Mainland Custard Collection (Metal cling SFX!)
 for (const c of custards) {
-if (!c.collected && c.location === 'mainland') {
-if (Math.hypot(player.x - c.x, player.y - c.y) < player.radius + 22) {
-c.collected = true;
-tinky.active = true;
-playCustardPickup();
-updateHUD();
-}
+if (!c.collected && c.location === 'mainland' && Math.hypot(player.x - c.x, player.y - c.y) < player.radius + 22) {
+c.collected = true; tinky.active = true; playCustardPickup(); updateHUD();
 }
 }
 const collectedCount = custards.filter(c => c.collected).length;
-if (collectedCount === custards.length) {
-endGame(true);
-return;
-}
-// Update NPC Guardians
+if (collectedCount === custards.length) { endGame(true); return; }
 for (const npc of npcs) {
 if (!npc.alive) continue;
 const distToTinky = tinky.active ? Math.hypot(npc.x - tinky.x, npc.y - tinky.y) : 9999;
-// Flee if Tinky Winky is close, otherwise wander
 if (distToTinky < 340) {
 npc.isSprinting = true;
 const fleeAngle = Math.atan2(npc.y - tinky.y, npc.x - tinky.x);
 npc.targetX = npc.x + Math.cos(fleeAngle) * 200;
 npc.targetY = npc.y + Math.sin(fleeAngle) * 200;
 } else {
-npc.isSprinting = false;
-npc.wanderTimer -= dt;
+npc.isSprinting = false; npc.wanderTimer -= dt;
 if (npc.wanderTimer <= 0 || Math.hypot(npc.targetX - npc.x, npc.targetY - npc.y) < 35) {
 npc.wanderTimer = 2 + Math.random() * 3;
 npc.targetX = 480 + Math.random() * 1250;
 npc.targetY = 120 + Math.random() * 860;
 }
 }
-const dx = npc.targetX - npc.x;
-const dy = npc.targetY - npc.y;
-const d = Math.hypot(dx, dy);
+const dx = npc.targetX - npc.x, dy = npc.targetY - npc.y, d = Math.hypot(dx, dy);
 if (d > 5) {
 const npcSpeed = npc.isSprinting ? npc.sprintSpeed : npc.walkSpeed;
-npc.x += (dx / d) * npcSpeed * dt;
-npc.y += (dy / d) * npcSpeed * dt;
-npc.angle = Math.atan2(dy, dx);
-npc.isMoving = true;
+npc.x += (dx / d) * npcSpeed * dt; npc.y += (dy / d) * npcSpeed * dt;
+npc.angle = Math.atan2(dy, dx); npc.isMoving = true;
 npc.animTime += dt * (npc.isSprinting ? 14 : 8);
-} else {
-npc.isMoving = false;
-npc.animTime = 0;
-}
+} else { npc.isMoving = false; npc.animTime = 0; }
 applyWorldCollisions(npc);
-// Check if Tinky Winky caught this NPC Guardian
 if (tinky.active && distToTinky < npc.radius + tinky.radius - 2) {
-npc.alive = false;
-triggerCaughtAlert();
+npc.alive = false; triggerCaughtAlert();
 }
 }
-// Update Tinky Winky (Glides with ZERO animation!)
 if (tinky.active) {
 if (tinky.screamCooldown > 0) tinky.screamCooldown -= dt;
-// Target nearest living Guardian (player or NPC)
 let target = player;
 let minDist = Math.hypot(player.x - tinky.x, player.y - tinky.y);
 for (const npc of npcs) {
 if (!npc.alive) continue;
 const d = Math.hypot(npc.x - tinky.x, npc.y - tinky.y);
-if (d < minDist) {
-minDist = d;
-target = npc;
+if (d < minDist) { minDist = d; target = npc; }
 }
-}
-const dx = target.x - tinky.x;
-const dy = target.y - tinky.y;
-const dist = Math.hypot(dx, dy);
+const dx = target.x - tinky.x, dy = target.y - tinky.y, dist = Math.hypot(dx, dy);
 const chaseSpeed = tinky.baseSpeed + collectedCount * 18;
-if (dist > 1) {
-tinky.x += (dx / dist) * chaseSpeed * dt;
-tinky.y += (dy / dist) * chaseSpeed * dt;
-}
-// Scream & proximity static when chasing player!
+if (dist > 1) { tinky.x += (dx / dist) * chaseSpeed * dt; tinky.y += (dy / dist) * chaseSpeed * dt; }
 const playerDist = Math.hypot(player.x - tinky.x, player.y - tinky.y);
 if (staticGain && audioCtx) {
-const prox = Math.max(0, 1 - playerDist / 540);
-staticGain.gain.setTargetAtTime(prox * 0.14, audioCtx.currentTime, 0.08);
+staticGain.gain.setTargetAtTime(Math.max(0, 1 - playerDist / 540) * 0.14, audioCtx.currentTime, 0.08);
 }
 const isChasingYouNow = (target === player && playerDist < 420);
 if (isChasingYouNow && (!tinky.chasingPlayer || tinky.screamCooldown <= 0)) {
-playScream(0.36);
-tinky.screamCooldown = 6.5;
+playScream(0.36); tinky.screamCooldown = 6.5;
 }
 tinky.chasingPlayer = isChasingYouNow;
-// Caught Player
-if (playerDist < player.radius + tinky.radius - 4) {
-playScream(0.45);
-endGame(false);
-return;
+if (playerDist < player.radius + tinky.radius - 4) { playScream(0.45); endGame(false); }
 }
 }
-}
-// ==========================================
-// DRAWING FUNCTIONS
-// ==========================================
-function drawCustard(x, y, scale = 1) {
-ctx.save();
-ctx.translate(x, y);
-ctx.scale(scale, scale);
-// Metal Bowl
-ctx.fillStyle = '#d1d5db';
-ctx.strokeStyle = '#000';
-ctx.lineWidth = 2.5;
-ctx.beginPath();
-ctx.arc(0, 0, 14, 0, Math.PI, false);
-ctx.closePath();
-ctx.fill();
-ctx.stroke();
-// Pink tubby custard top
-ctx.fillStyle = '#f472b6';
-ctx.beginPath();
-ctx.ellipse(0, 0, 13, 4, 0, 0, Math.PI * 2);
-ctx.fill();
-ctx.stroke();
-// Steam lines
-ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-ctx.lineWidth = 1.5;
-for (let i = -6; i <= 6; i += 6) {
-ctx.beginPath();
-ctx.moveTo(i, -6);
-ctx.lineTo(i + 2, -14);
-ctx.stroke();
-}
-ctx.restore();
-}
-function drawFallenTubby(x, y, color, antennaType, angle) {
-ctx.save();
-ctx.translate(x, y);
-ctx.rotate(angle);
-ctx.lineWidth = 3;
-ctx.strokeStyle = '#000';
-// Body
-ctx.fillStyle = color;
-ctx.fillRect(-26, -13, 30, 26);
-ctx.strokeRect(-26, -13, 30, 26);
-// Grey belly screen
-ctx.fillStyle = '#d1d5db';
-ctx.fillRect(-20, -8, 14, 16);
-ctx.strokeRect(-20, -8, 14, 16);
-// Floating hands
-ctx.fillStyle = color;
-ctx.beginPath();
-ctx.arc(-12, -20, 6, 0, Math.PI * 2);
-ctx.arc(-12, 20, 6, 0, Math.PI * 2);
-ctx.fill();
-ctx.stroke();
-// Head
-ctx.beginPath();
-ctx.arc(14, 0, 15, 0, Math.PI * 2);
-ctx.fill();
-ctx.stroke();
-// Peach face
-ctx.fillStyle = '#e5cfa8';
-ctx.beginPath();
-ctx.arc(16, 0, 11, 0, Math.PI * 2);
-ctx.fill();
-// Closed eyes
-ctx.beginPath();
-ctx.moveTo(18, -5);
-ctx.lineTo(18, -1);
-ctx.moveTo(18, 1);
-ctx.lineTo(18, 5);
-ctx.stroke();
-// Antenna
-ctx.strokeStyle = color;
-ctx.lineWidth = 4;
-ctx.beginPath();
-ctx.moveTo(29, 0);
-ctx.lineTo(38, 0);
-ctx.stroke();
-if (antennaType === 'circle') {
-ctx.beginPath();
-ctx.arc(42, 0, 5, 0, Math.PI * 2);
-ctx.stroke();
-} else if (antennaType === 'curl') {
-ctx.beginPath();
-ctx.arc(41, -3, 4, 0, Math.PI * 1.5);
-ctx.stroke();
-}
-ctx.restore();
-}
-// Draw The Guardian & NPC Guardians (With walking & sprinting animations)
-function drawGuardian(g, scale = 1) {
-ctx.save();
-ctx.translate(g.x, g.y);
-ctx.scale(scale, scale);
-ctx.rotate(g.angle + Math.PI / 2);
-const swingAmp = g.isSprinting ? 11 : 6;
-const leftHandOffset = g.isMoving ? Math.sin(g.animTime) * swingAmp : 0;
-const rightHandOffset = g.isMoving ? -Math.sin(g.animTime) * swingAmp : 0;
-const bodyBob = g.isMoving ? Math.abs(Math.sin(g.animTime)) * (g.isSprinting ? 3 : 1.5) : 0;
-const bodyTilt = g.isMoving ? Math.sin(g.animTime) * (g.isSprinting ? 0.09 : 0.04) : 0;
-ctx.rotate(bodyTilt);
-ctx.translate(0, -bodyBob);
-ctx.lineWidth = 3.5;
-ctx.strokeStyle = '#000';
-// Left Floating Hand
-ctx.fillStyle = '#ffffff';
-ctx.beginPath();
-ctx.arc(-25, 10 + leftHandOffset, 7.5, 0, Math.PI * 2);
-ctx.fill();
-ctx.stroke();
-// Right Floating Hand + Flashlight
-ctx.beginPath();
-ctx.arc(25, 10 + rightHandOffset, 7.5, 0, Math.PI * 2);
-ctx.fill();
-ctx.stroke();
-ctx.fillStyle = '#374151';
-ctx.fillRect(22, -4 + rightHandOffset, 6, 14);
-ctx.strokeRect(22, -4 + rightHandOffset, 6, 14);
-// White Rectangular Torso
-ctx.fillStyle = '#ffffff';
-ctx.fillRect(-15, 2, 30, 26);
-ctx.strokeRect(-15, 2, 30, 26);
-// Grey Belly Screen
-ctx.fillStyle = '#d1d5db';
-ctx.beginPath();
-ctx.roundRect(-9, 12, 18, 11, [0, 0, 6, 6]);
-ctx.fill();
-ctx.stroke();
-// Ears
-ctx.fillStyle = '#e5cfa8';
-ctx.beginPath();
-ctx.arc(-19, -14, 5, 0, Math.PI * 2);
-ctx.arc(19, -14, 5, 0, Math.PI * 2);
-ctx.fill();
-ctx.stroke();
-// White Head Outline
-ctx.fillStyle = '#ffffff';
-ctx.beginPath();
-ctx.arc(0, -15, 18, 0, Math.PI * 2);
-ctx.fill();
-ctx.stroke();
-// Peach Face
-ctx.fillStyle = '#e5cfa8';
-ctx.beginPath();
-ctx.arc(0, -14, 14, 0, Math.PI * 2);
-ctx.fill();
-// Vertical Black Eyes
-ctx.fillStyle = '#000';
-ctx.beginPath();
-ctx.ellipse(-5, -17, 2.5, 5.5, 0, 0, Math.PI * 2);
-ctx.ellipse(5, -17, 2.5, 5.5, 0, 0, Math.PI * 2);
-ctx.fill();
-// Hats
-if (g.hatStyle === 'cow') {
-ctx.save();
-ctx.beginPath();
-ctx.rect(-14, -44, 28, 19);
-ctx.rect(-21, -26, 42, 6);
-ctx.fillStyle = '#ffffff';
-ctx.fill();
-ctx.clip();
-ctx.fillStyle = '#000000';
-ctx.beginPath();
-ctx.arc(-10, -40, 7, 0, Math.PI * 2);
-ctx.arc(9, -35, 8, 0, Math.PI * 2);
-ctx.arc(-4, -27, 6, 0, Math.PI * 2);
-ctx.arc(14, -24, 5, 0, Math.PI * 2);
-ctx.fill();
-ctx.restore();
-ctx.strokeStyle = '#000';
-ctx.lineWidth = 3.2;
-ctx.strokeRect(-14, -44, 28, 18);
-ctx.strokeRect(-21, -26, 42, 6);
-} else if (g.hatStyle === 'black') {
-ctx.fillStyle = '#1f2937';
-ctx.strokeStyle = '#000';
-ctx.lineWidth = 3.2;
-ctx.fillRect(-14, -42, 28, 16);
-ctx.strokeRect(-14, -42, 28, 16);
-ctx.fillRect(-21, -26, 42, 6);
-ctx.strokeRect(-21, -26, 42, 6);
-}
-ctx.restore();
-}
-// Draw Tinky Winky (Frozen pose, strictly NO movement animation!)
-function drawTinkyWinky(t) {
-ctx.save();
-ctx.translate(t.x, t.y);
-const angleToPlayer = Math.atan2(player.y - t.y, player.x - t.x);
-ctx.rotate(angleToPlayer + Math.PI / 2);
-ctx.lineWidth = 3.5;
-ctx.strokeStyle = '#000';
-// Static Floating Purple Hands
-ctx.fillStyle = '#6b21a8';
-ctx.beginPath();
-ctx.arc(-27, 10, 8, 0, Math.PI * 2);
-ctx.arc(27, 10, 8, 0, Math.PI * 2);
-ctx.fill();
-ctx.stroke();
-// Purple Torso
-ctx.fillRect(-16, 2, 32, 28);
-ctx.strokeRect(-16, 2, 32, 28);
-// Grey Belly Screen
-ctx.fillStyle = '#d1d5db';
-ctx.beginPath();
-ctx.roundRect(-10, 13, 20, 11, [0, 0, 6, 6]);
-ctx.fill();
-ctx.stroke();
-// Ears
-ctx.fillStyle = '#ffffff';
-ctx.beginPath();
-ctx.arc(-20, -15, 5.5, 0, Math.PI * 2);
-ctx.arc(20, -15, 5.5, 0, Math.PI * 2);
-ctx.fill();
-ctx.stroke();
-// Triangle Antenna
-ctx.fillStyle = '#6b21a8';
-ctx.beginPath();
-ctx.moveTo(0, -49);
-ctx.lineTo(-10, -37);
-ctx.lineTo(10, -37);
-ctx.closePath();
-ctx.fill();
-ctx.stroke();
-ctx.fillStyle = '#3a5a1c';
-ctx.beginPath();
-ctx.moveTo(0, -44);
-ctx.lineTo(-4, -39);
-ctx.lineTo(4, -39);
-ctx.closePath();
-ctx.fill();
-// Purple Head Outer Ring
-ctx.fillStyle = '#6b21a8';
-ctx.beginPath();
-ctx.arc(0, -16, 19, 0, Math.PI * 2);
-ctx.fill();
-ctx.stroke();
-// White Face
-ctx.fillStyle = '#ffffff';
-ctx.beginPath();
-ctx.arc(0, -16, 15.5, 0, Math.PI * 2);
-ctx.fill();
-// Hollow Black Eyes & Screaming Mouth
-ctx.fillStyle = '#000000';
-ctx.beginPath();
-ctx.ellipse(-6, -19, 4, 7.5, 0, 0, Math.PI * 2);
-ctx.ellipse(6, -19, 4, 7.5, 0, 0, Math.PI * 2);
-ctx.ellipse(0, -7, 4.5, 6, 0, 0, Math.PI * 2);
-ctx.fill();
-ctx.restore();
-}
-// Draw Mainland Map
-function drawMainland() {
-ctx.fillStyle = '#3a5a1c';
-ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-// Beach Sand
-ctx.fillStyle = '#dcd996';
-ctx.fillRect(1660, 0, 145, WORLD_H);
-// Ocean Water
-ctx.fillStyle = '#6b8eb3';
-ctx.fillRect(1805, 0, WORLD_W - 1805, WORLD_H);
-ctx.strokeStyle = '#1f2937';
-ctx.lineWidth = 3;
-ctx.beginPath();
-ctx.moveTo(1660, 0);
-ctx.lineTo(1660, WORLD_H);
-ctx.moveTo(1805, 0);
-ctx.lineTo(1805, WORLD_H);
-ctx.stroke();
-// Mountain Cave
-ctx.fillStyle = '#6b7280';
-ctx.strokeStyle = '#1f2937';
-ctx.lineWidth = 4;
-ctx.beginPath();
-ctx.roundRect(-10, -10, cave.w + 10, cave.h + 10, [0, 45, 45, 0]);
-ctx.fill();
-ctx.stroke();
-ctx.fillStyle = '#09090b';
-ctx.beginPath();
-ctx.roundRect(160, 200, 58, 125, [30, 30, 0, 0]);
-ctx.fill();
-ctx.stroke();
-// Tubbytronic Superdome
-ctx.fillStyle = '#14451c';
-ctx.strokeStyle = '#09240d';
-ctx.lineWidth = 5;
-ctx.beginPath();
-ctx.moveTo(superdome.x, superdome.y + superdome.h);
-ctx.lineTo(superdome.x, superdome.y + 130);
-ctx.arc(
-superdome.x + superdome.w / 2,
-superdome.y + 130,
-superdome.w / 2,
-Math.PI,
-0,
-false
-);
-ctx.lineTo(superdome.x + superdome.w, superdome.y + superdome.h);
-ctx.closePath();
-ctx.fill();
-ctx.stroke();
-// Superdome Window
-ctx.fillStyle = '#fde047';
-ctx.strokeStyle = '#09240d';
-ctx.lineWidth = 4;
-ctx.beginPath();
-ctx.arc(superdome.x + 125, superdome.y + 155, 46, 0, Math.PI * 2);
-ctx.fill();
-ctx.stroke();
-ctx.strokeStyle = '#93c5fd';
-ctx.lineWidth = 5;
-ctx.beginPath();
-ctx.moveTo(superdome.x + 105, superdome.y + 130);
-ctx.lineTo(superdome.x + 112, superdome.y + 165);
-ctx.moveTo(superdome.x + 125, superdome.y + 125);
-ctx.lineTo(superdome.x + 125, superdome.y + 165);
-ctx.moveTo(superdome.x + 145, superdome.y + 130);
-ctx.lineTo(superdome.x + 138, superdome.y + 165);
-ctx.stroke();
-// Superdome Doorway
-ctx.fillStyle = '#050505';
-ctx.strokeStyle = '#09240d';
-ctx.lineWidth = 4;
-ctx.beginPath();
-ctx.roundRect(
-superdome.door.x,
-superdome.door.y,
-superdome.door.w,
-superdome.door.h,
-[20, 20, 0, 0]
-);
-ctx.fill();
-ctx.stroke();
-const domeCustard = custards.find(c => c.location === 'dome');
-if (domeCustard && !domeCustard.collected) {
-ctx.fillStyle = 'rgba(255,255,255,0.85)';
-ctx.font = 'bold 13px Courier New';
-ctx.fillText('ENTER', superdome.door.x - 2, superdome.door.y - 8);
-}
-// Beach Palm Tree
-ctx.fillStyle = '#5c4033';
-ctx.fillRect(1755, 725, 11, 85);
-ctx.strokeStyle = '#5c4033';
-ctx.lineWidth = 5;
-for (let i = 0; i < 3; i++) {
-ctx.beginPath();
-ctx.moveTo(1760, 725 + i * 16);
-ctx.quadraticCurveTo(1740, 720 + i * 16, 1732, 740 + i * 16);
-ctx.moveTo(1760, 725 + i * 16);
-ctx.quadraticCurveTo(1780, 720 + i * 16, 1788, 740 + i * 16);
-ctx.stroke();
-}
-// Fallen Po (Center Forest)
-drawFallenTubby(965, 425, '#dc2626', 'circle', 0);
-// Fallen Laa-Laa (Beach)
-drawFallenTubby(1685, 795, '#eab308', 'curl', 0);
-// Mainland Custards
-for (const c of custards) {
-if (!c.collected && c.location === 'mainland') {
-drawCustard(c.x, c.y);
-}
-}
-// NPC Guardians
-for (const npc of npcs) {
-if (npc.alive) {
-drawGuardian(npc);
-}
-}
-// Player Guardian
-drawGuardian(player);
-// Tinky Winky
-if (tinky.active) {
-drawTinkyWinky(tinky);
-}
-// Forest Trees
-for (const t of trees) {
-ctx.fillStyle = '#5c4033';
-ctx.fillRect(t.x - 10, t.y, 20, 52);
-ctx.fillStyle = '#143d18';
-ctx.beginPath();
-ctx.arc(t.x, t.y - 10, t.r, 0, Math.PI * 2);
-ctx.arc(t.x - 18, t.y + 4, t.r * 0.72, 0, Math.PI * 2);
-ctx.arc(t.x + 18, t.y + 4, t.r * 0.72, 0, Math.PI * 2);
-ctx.fill();
-}
-}
-// ==========================================
-// TUBBYTRONIC SUPERDOME CUTSCENE (From your drawing!)
-// ==========================================
-function drawDomeCutscene() {
-const w = canvas.width;
-const h = canvas.height;
-// Grey Interior Wall
-ctx.fillStyle = '#9ca3af';
-ctx.fillRect(0, 0, w, h * 0.68);
-// Lower Floor
-ctx.fillStyle = '#80848b';
-ctx.fillRect(0, h * 0.68, w, h * 0.32);
-// Wall/Floor Seam Line
-ctx.strokeStyle = '#4b5563';
-ctx.lineWidth = 4;
-ctx.beginPath();
-ctx.moveTo(0, h * 0.68);
-ctx.lineTo(w, h * 0.68);
-ctx.stroke();
-// Two Light-Blue Circular Windows
-ctx.fillStyle = '#a5e1e6';
-ctx.beginPath();
-ctx.arc(w * 0.15, h * 0.36, Math.min(w, h) * 0.14, 0, Math.PI * 2);
-ctx.arc(w * 0.85, h * 0.36, Math.min(w, h) * 0.14, 0, Math.PI * 2);
-ctx.fill();
-const cx = w * 0.5;
-const baseY = h * 0.68;
-// Central Dark-Grey Custard Machine Pillar
-ctx.fillStyle = '#575759';
-ctx.beginPath();
-ctx.moveTo(cx - 190, baseY);
-ctx.quadraticCurveTo(cx - 135, baseY * 0.5, cx - 140, 0);
-ctx.lineTo(cx + 150, 0);
-ctx.quadraticCurveTo(cx + 155, baseY * 0.5, cx + 190, baseY);
-ctx.closePath();
-ctx.fill();
-// Pink Custard Chute / Tube on Right Side
-ctx.fillStyle = '#f88df5';
-ctx.strokeStyle = '#3f3f46';
-ctx.lineWidth = 4;
-ctx.beginPath();
-ctx.moveTo(cx - 15, 0);
-ctx.quadraticCurveTo(cx + 25, baseY * 0.45, cx + 30, baseY - 12);
-ctx.lineTo(cx + 185, baseY - 12);
-ctx.quadraticCurveTo(cx + 175, baseY * 0.45, cx + 145, 0);
-ctx.closePath();
-ctx.fill();
-ctx.stroke();
-// Four Colored Buttons (Red, Green, Yellow, Blue)
-const btnRadius = 20;
-const buttons = [
-{ x: cx - 105, y: baseY * 0.42, color: '#ef4444' }, // Red
-{ x: cx - 22,  y: baseY * 0.42, color: '#22c55e' }, // Green
-{ x: cx - 112, y: baseY * 0.62, color: '#facc15' }, // Yellow
-{ x: cx - 18,  y: baseY * 0.62, color: '#1d4ed8' }  // Blue
-];
-for (const b of buttons) {
-ctx.fillStyle = b.color;
-ctx.beginPath();
-ctx.arc(b.x, b.y, btnRadius, 0, Math.PI * 2);
-ctx.fill();
-}
-// Stepped Machine Platform Base
-ctx.fillStyle = '#4b4b4d';
-ctx.beginPath();
+        function drawCustard(x, y, scale = 1) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+      ctx.fillStyle = '#d1d5db'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI, false); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f472b6'; ctx.beginPath(); ctx.ellipse(0, 0, 13, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 1.5;
+      for (let i = -6; i <= 6; i += 6) {
+        ctx.beginPath(); ctx.moveTo(i, -6); ctx.lineTo(i + 2, -14); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawFallenTubby(x, y, color, antennaType, angle) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.lineWidth = 3; ctx.strokeStyle = '#000';
+      ctx.fillStyle = color; ctx.fillRect(-26, -13, 30, 26); ctx.strokeRect(-26, -13, 30, 26);
+      ctx.fillStyle = '#d1d5db'; ctx.fillRect(-20, -8, 14, 16); ctx.strokeRect(-20, -8, 14, 16);
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(-12, -20, 6, 0, Math.PI * 2); ctx.arc(-12, 20, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(14, 0, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e5cfa8'; ctx.beginPath(); ctx.arc(16, 0, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(18, -5); ctx.lineTo(18, -1); ctx.moveTo(18, 1); ctx.lineTo(18, 5); ctx.stroke();
+      ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(29, 0); ctx.lineTo(38, 0); ctx.stroke();
+      if (antennaType === 'circle') { ctx.beginPath(); ctx.arc(42, 0, 5, 0, Math.PI * 2); ctx.stroke(); }
+      else if (antennaType === 'curl') { ctx.beginPath(); ctx.arc(41, -3, 4, 0, Math.PI * 1.5); ctx.stroke(); }
+      ctx.restore();
+    }
+
+    function drawGuardian(g, scale = 1) {
+      ctx.save(); ctx.translate(g.x, g.y); ctx.scale(scale, scale); ctx.rotate(g.angle + Math.PI / 2);
+      const swingAmp = g.isSprinting ? 11 : 6;
+      const leftHandOffset = g.isMoving ? Math.sin(g.animTime) * swingAmp : 0;
+      const rightHandOffset = g.isMoving ? -Math.sin(g.animTime) * swingAmp : 0;
+      const bodyBob = g.isMoving ? Math.abs(Math.sin(g.animTime)) * (g.isSprinting ? 3 : 1.5) : 0;
+      const bodyTilt = g.isMoving ? Math.sin(g.animTime) * (g.isSprinting ? 0.09 : 0.04) : 0;
+
+      ctx.rotate(bodyTilt); ctx.translate(0, -bodyBob); ctx.lineWidth = 3.5; ctx.strokeStyle = '#000';
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(-25, 10 + leftHandOffset, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(25, 10 + rightHandOffset, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#374151'; ctx.fillRect(22, -4 + rightHandOffset, 6, 14); ctx.strokeRect(22, -4 + rightHandOffset, 6, 14);
+
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(-15, 2, 30, 26); ctx.strokeRect(-15, 2, 30, 26);
+      ctx.fillStyle = '#d1d5db'; ctx.beginPath(); ctx.roundRect(-9, 12, 18, 11, [0, 0, 6, 6]); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#e5cfa8'; ctx.beginPath(); ctx.arc(-19, -14, 5, 0, Math.PI * 2); ctx.arc(19, -14, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, -15, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e5cfa8'; ctx.beginPath(); ctx.arc(0, -14, 14, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#000'; ctx.beginPath();
+      ctx.ellipse(-5, -17, 2.5, 5.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(5, -17, 2.5, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (g.hatStyle === 'cow') {
+        ctx.save(); ctx.beginPath(); ctx.rect(-14, -44, 28, 19); ctx.rect(-21, -26, 42, 6);
+        ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.clip();
+        ctx.fillStyle = '#000000'; ctx.beginPath();
+        ctx.arc(-10, -40, 7, 0, Math.PI * 2); ctx.arc(9, -35, 8, 0, Math.PI * 2);
+        ctx.arc(-4, -27, 6, 0, Math.PI * 2); ctx.arc(14, -24, 5, 0, Math.PI * 2);
+        ctx.fill(); ctx.restore();
+        ctx.strokeStyle = '#000'; ctx.lineWidth = 3.2;
+        ctx.strokeRect(-14, -44, 28, 18); ctx.strokeRect(-21, -26, 42, 6);
+      } else if (g.hatStyle === 'black') {
+        ctx.fillStyle = '#1f2937'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3.2;
+        ctx.fillRect(-14, -42, 28, 16); ctx.strokeRect(-14, -42, 28, 16);
+        ctx.fillRect(-21, -26, 42, 6); ctx.strokeRect(-21, -26, 42, 6);
+      }
+      ctx.restore();
+    }
+
+    function drawTinkyWinky(t) {
+      ctx.save(); ctx.translate(t.x, t.y);
+      ctx.rotate(Math.atan2(player.y - t.y, player.x - t.x) + Math.PI / 2);
+      ctx.lineWidth = 3.5; ctx.strokeStyle = '#000';
+
+      ctx.fillStyle = '#6b21a8'; ctx.beginPath();
+      ctx.arc(-27, 10, 8, 0, Math.PI * 2); ctx.arc(27, 10, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillRect(-16, 2, 32, 28); ctx.strokeRect(-16, 2, 32, 28);
+
+      ctx.fillStyle = '#d1d5db'; ctx.beginPath(); ctx.roundRect(-10, 13, 20, 11, [0, 0, 6, 6]); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(-20, -15, 5.5, 0, Math.PI * 2); ctx.arc(20, -15, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#6b21a8'; ctx.beginPath(); ctx.moveTo(0, -49); ctx.lineTo(-10, -37); ctx.lineTo(10, -37); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#3a5a1c'; ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(-4, -39); ctx.lineTo(4, -39); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = '#6b21a8'; ctx.beginPath(); ctx.arc(0, -16, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, -16, 15.5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#000000'; ctx.beginPath();
+      ctx.ellipse(-6, -19, 4, 7.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(6, -19, 4, 7.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -7, 4.5, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawMainland() {
+      ctx.fillStyle = '#3a5a1c'; ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+      ctx.fillStyle = '#dcd996'; ctx.fillRect(1660, 0, 145, WORLD_H);
+      ctx.fillStyle = '#6b8eb3'; ctx.fillRect(1805, 0, WORLD_W - 1805, WORLD_H);
+
+      ctx.strokeStyle = '#1f2937'; ctx.lineWidth = 3; ctx.beginPath();
+      ctx.moveTo(1660, 0); ctx.lineTo(1660, WORLD_H); ctx.moveTo(1805, 0); ctx.lineTo(1805, WORLD_H); ctx.stroke();
+
+      ctx.fillStyle = '#6b7280'; ctx.strokeStyle = '#1f2937'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(-10, -10, cave.w + 10, cave.h + 10, [0, 45, 45, 0]); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#09090b'; ctx.beginPath(); ctx.roundRect(160, 200, 58, 125, [30, 30, 0, 0]); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#14451c'; ctx.strokeStyle = '#09240d'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(superdome.x, superdome.y + superdome.h); ctx.lineTo(superdome.x, superdome.y + 130);
+      ctx.arc(superdome.x + superdome.w / 2, superdome.y + 130, superdome.w / 2, Math.PI, 0, false);
+      ctx.lineTo(superdome.x + superdome.w, superdome.y + superdome.h); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#09240d'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(superdome.x + 125, superdome.y + 155, 46, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 5; ctx.beginPath();
+      ctx.moveTo(superdome.x + 105, superdome.y + 130); ctx.lineTo(superdome.x + 112, superdome.y + 165);
+      ctx.moveTo(superdome.x + 125, superdome.y + 125); ctx.lineTo(superdome.x + 125, superdome.y + 165);
+      ctx.moveTo(superdome.x + 145, superdome.y + 130); ctx.lineTo(superdome.x + 138, superdome.y + 165);
+      ctx.stroke();
+
+      ctx.fillStyle = '#050505'; ctx.strokeStyle = '#09240d'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(superdome.door.x, superdome.door.y, superdome.door.w, superdome.door.h, [20, 20, 0, 0]); ctx.fill(); ctx.stroke();
+
+      const dc = custards.find(c => c.location === 'dome');
+      if (dc && !dc.collected) {
+        ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = 'bold 13px Courier New';
+        ctx.fillText('ENTER', superdome.door.x - 2, superdome.door.y - 8);
+      }
+
+      ctx.fillStyle = '#5c4033'; ctx.fillRect(1755, 725, 11, 85); ctx.strokeStyle = '#5c4033'; ctx.lineWidth = 5;
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(1760, 725 + i * 16); ctx.quadraticCurveTo(1740, 720 + i * 16, 1732, 740 + i * 16);
+        ctx.moveTo(1760, 725 + i * 16); ctx.quadraticCurveTo(1780, 720 + i * 16, 1788, 740 + i * 16);
+        ctx.stroke();
+      }
+
+      drawFallenTubby(965, 425, '#dc2626', 'circle', 0);
+      drawFallenTubby(1685, 795, '#eab308', 'curl', 0);
+
+      for (const c of custards) if (!c.collected && c.location === 'mainland') drawCustard(c.x, c.y);
+      for (const npc of npcs) if (npc.alive) drawGuardian(npc);
+      drawGuardian(player);
+      if (tinky.active) drawTinkyWinky(tinky);
+
+      for (const t of trees) {
+        ctx.fillStyle = '#5c4033'; ctx.fillRect(t.x - 10, t.y, 20, 52);
+        ctx.fillStyle = '#143d18'; ctx.beginPath();
+        ctx.arc(t.x, t.y - 10, t.r, 0, Math.PI * 2);
+        ctx.arc(t.x - 18, t.y + 4, t.r * 0.72, 0, Math.PI * 2);
+        ctx.arc(t.x + 18, t.y + 4, t.r * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawDomeCutscene() {
+      const w = canvas.width, h = canvas.height;
+      ctx.fillStyle = '#9ca3af'; ctx.fillRect(0, 0, w, h * 0.68);
+      ctx.fillStyle = '#80848b'; ctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+      ctx.strokeStyle = '#4b5563'; ctx.lineWidth = 4; ctx.beginPath();
+      ctx.moveTo(0, h * 0.68); ctx.lineTo(w, h * 0.68); ctx.stroke();
+
+      ctx.fillStyle = '#a5e1e6'; ctx.beginPath();
+      ctx.arc(w * 0.15, h * 0.36, Math.min(w, h) * 0.14, 0, Math.PI * 2);
+      ctx.arc(w * 0.85, h * 0.36, Math.min(w, h) * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+const cx = w * 0.5, baseY = h * 0.68;
+ctx.fillStyle = '#575759'; ctx.beginPath();
+ctx.moveTo(cx - 190, baseY); ctx.quadraticCurveTo(cx - 135, baseY * 0.5, cx - 140, 0);
+ctx.lineTo(cx + 150, 0); ctx.quadraticCurveTo(cx + 155, baseY * 0.5, cx + 190, baseY);
+ctx.closePath(); ctx.fill();
+ctx.fillStyle = '#f88df5'; ctx.strokeStyle = '#3f3f46'; ctx.lineWidth = 4; ctx.beginPath();
+ctx.moveTo(cx - 15, 0); ctx.quadraticCurveTo(cx + 25, baseY * 0.45, cx + 30, baseY - 12);
+ctx.lineTo(cx + 185, baseY - 12); ctx.quadraticCurveTo(cx + 175, baseY * 0.45, cx + 145, 0);
+ctx.closePath(); ctx.fill(); ctx.stroke();
+[
+{ x: cx - 105, y: baseY * 0.42, color: '#ef4444' },
+{ x: cx - 22,  y: baseY * 0.42, color: '#22c55e' },
+{ x: cx - 112, y: baseY * 0.62, color: '#facc15' },
+{ x: cx - 18,  y: baseY * 0.62, color: '#1d4ed8' }
+].forEach(b => {
+ctx.fillStyle = b.color; ctx.beginPath(); ctx.arc(b.x, b.y, 20, 0, Math.PI * 2); ctx.fill();
+});
+ctx.fillStyle = '#4b4b4d'; ctx.beginPath();
 ctx.roundRect(cx - 210, baseY - 22, 420, 26, 6);
 ctx.roundRect(cx - 245, baseY + 2, 490, 28, 6);
 ctx.fill();
-// Dipsy at the Base of the Pink Chute
-ctx.save();
-ctx.translate(cx + 85, baseY - 18);
-ctx.fillStyle = '#5c1414';
-ctx.beginPath();
-ctx.ellipse(-8, 18, 28, 12, 0, 0, Math.PI * 2);
-ctx.fill();
-// Dipsy Straight Green Antenna
-ctx.strokeStyle = '#38e517';
-ctx.lineWidth = 8;
-ctx.lineCap = 'round';
-ctx.beginPath();
-ctx.moveTo(4, -26);
-ctx.lineTo(14, -52);
-ctx.stroke();
-// Dipsy Ears
-ctx.fillStyle = '#e5cfa8';
-ctx.beginPath();
-ctx.arc(-28, -4, 8, 0, Math.PI * 2);
-ctx.arc(28, -4, 8, 0, Math.PI * 2);
-ctx.fill();
-// Dipsy Green Head
-ctx.fillStyle = '#38e517';
-ctx.beginPath();
-ctx.arc(0, 0, 28, 0, Math.PI * 2);
-ctx.fill();
-// Dipsy Peach Face
-ctx.fillStyle = '#e5cfa8';
-ctx.beginPath();
-ctx.arc(0, 2, 21, 0, Math.PI * 2);
-ctx.fill();
-// Closed Eyes
-ctx.strokeStyle = '#000';
-ctx.lineWidth = 3;
-ctx.beginPath();
-ctx.moveTo(-11, -2);
-ctx.lineTo(-4, -2);
-ctx.moveTo(4, -2);
-ctx.lineTo(11, -2);
-ctx.stroke();
+ctx.save(); ctx.translate(cx + 85, baseY - 18);
+ctx.fillStyle = '#5c1414'; ctx.beginPath(); ctx.ellipse(-8, 18, 28, 12, 0, 0, Math.PI * 2); ctx.fill();
+ctx.strokeStyle = '#38e517'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+ctx.beginPath(); ctx.moveTo(4, -26); ctx.lineTo(14, -52); ctx.stroke();
+ctx.fillStyle = '#e5cfa8'; ctx.beginPath(); ctx.arc(-28, -4, 8, 0, Math.PI * 2); ctx.arc(28, -4, 8, 0, Math.PI * 2); ctx.fill();
+ctx.fillStyle = '#38e517'; ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.fill();
+ctx.fillStyle = '#e5cfa8'; ctx.beginPath(); ctx.arc(0, 2, 21, 0, Math.PI * 2); ctx.fill();
+ctx.strokeStyle = '#000'; ctx.lineWidth = 3; ctx.beginPath();
+ctx.moveTo(-11, -2); ctx.lineTo(-4, -2); ctx.moveTo(4, -2); ctx.lineTo(11, -2); ctx.stroke();
 ctx.restore();
-// Custard Bowl on Left Step
-if (!domeCustardTaken) {
-drawCustard(cx - 75, baseY - 12, 1.5);
-}
-// Animated Guardian Walking In, Grabbing Custard, and Leaving
+if (!domeCustardTaken) drawCustard(cx - 75, baseY - 12, 1.5);
 let gx, gy, gAngle;
 if (cutsceneTimer < 1.4) {
 const t = cutsceneTimer / 1.4;
-gx = (cx - 260) + t * 185;
-gy = (h + 40) - t * ((h + 40) - (baseY + 55));
+gx = (cx - 260) + t * 185; gy = (h + 40) - t * ((h + 40) - (baseY + 55));
 gAngle = Math.atan2((baseY + 55) - (h + 40), 185);
 } else if (cutsceneTimer < 1.8) {
-gx = cx - 75;
-gy = baseY + 55;
-gAngle = -Math.PI / 2;
+gx = cx - 75; gy = baseY + 55; gAngle = -Math.PI / 2;
 } else {
 const t = (cutsceneTimer - 1.8) / 1.4;
-gx = (cx - 75) - t * 185;
-gy = (baseY + 55) + t * ((h + 40) - (baseY + 55));
+gx = (cx - 75) - t * 185; gy = (baseY + 55) + t * ((h + 40) - (baseY + 55));
 gAngle = Math.atan2((h + 40) - (baseY + 55), -185);
 }
-const isWalking = cutsceneTimer < 1.4 || cutsceneTimer >= 1.8;
 drawGuardian({
-x: gx,
-y: gy,
-angle: gAngle,
-isMoving: isWalking,
-isSprinting: false,
-animTime: cutsceneTimer * 10,
-hatStyle: 'cow'
+x: gx, y: gy, angle: gAngle,
+isMoving: cutsceneTimer < 1.4 || cutsceneTimer >= 1.8,
+isSprinting: false, animTime: cutsceneTimer * 10, hatStyle: 'cow'
 }, 1.45);
-// Dim flashlight vignette in dome
 const grad = ctx.createRadialGradient(gx, gy, 80, gx, gy, Math.max(w, h) * 0.75);
-grad.addColorStop(0, 'rgba(0,0,0,0)');
-grad.addColorStop(1, 'rgba(0,0,0,0.72)');
-ctx.fillStyle = grad;
-ctx.fillRect(0, 0, w, h);
-// Cutscene subtitle
-ctx.fillStyle = '#fff';
-ctx.font = 'bold 18px Courier New';
-ctx.textAlign = 'center';
-ctx.fillText(
-domeCustardTaken ? 'CUSTARD COLLECTED! HEADING BACK OUTSIDE...' : 'ENTERING TUBBYTRONIC SUPERDOME...',
-w / 2,
-h - 28
-);
+grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,0.72)');
+ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+ctx.fillStyle = '#fff'; ctx.font = 'bold 18px Courier New'; ctx.textAlign = 'center';
+ctx.fillText(domeCustardTaken ? 'CUSTARD COLLECTED! HEADING BACK OUTSIDE...' : 'ENTERING TUBBYTRONIC SUPERDOME...', w / 2, h - 28);
 ctx.textAlign = 'left';
 }
-// ==========================================
-// LIGHTING & FLASHLIGHT RENDERING
-// ==========================================
 function drawLighting(camX, camY) {
 darkCtx.globalCompositeOperation = 'source-over';
 darkCtx.fillStyle = 'rgba(0, 0, 0, 0.92)';
 darkCtx.fillRect(0, 0, darkCanvas.width, darkCanvas.height);
 darkCtx.globalCompositeOperation = 'destination-out';
 function punchLight(wx, wy, angle, hasBeam, beamLen = 440) {
-const sx = wx - camX;
-const sy = wy - camY;
+const sx = wx - camX, sy = wy - camY;
 const ambientGrad = darkCtx.createRadialGradient(sx, sy, 10, sx, sy, 75);
-ambientGrad.addColorStop(0, 'rgba(0,0,0,0.85)');
-ambientGrad.addColorStop(1, 'rgba(0,0,0,0)');
-darkCtx.fillStyle = ambientGrad;
-darkCtx.beginPath();
-darkCtx.arc(sx, sy, 75, 0, Math.PI * 2);
-darkCtx.fill();
+ambientGrad.addColorStop(0, 'rgba(0,0,0,0.85)'); ambientGrad.addColorStop(1, 'rgba(0,0,0,0)');
+darkCtx.fillStyle = ambientGrad; darkCtx.beginPath(); darkCtx.arc(sx, sy, 75, 0, Math.PI * 2); darkCtx.fill();
 if (hasBeam) {
 const spread = 0.46;
 const beamGrad = darkCtx.createRadialGradient(sx, sy, 15, sx, sy, beamLen);
-beamGrad.addColorStop(0, 'rgba(0,0,0,1)');
-beamGrad.addColorStop(0.75, 'rgba(0,0,0,0.85)');
-beamGrad.addColorStop(1, 'rgba(0,0,0,0)');
-darkCtx.fillStyle = beamGrad;
-darkCtx.beginPath();
-darkCtx.moveTo(sx, sy);
-darkCtx.arc(sx, sy, beamLen, angle - spread, angle + spread);
-darkCtx.closePath();
-darkCtx.fill();
+beamGrad.addColorStop(0, 'rgba(0,0,0,1)'); beamGrad.addColorStop(0.75, 'rgba(0,0,0,0.85)'); beamGrad.addColorStop(1, 'rgba(0,0,0,0)');
+darkCtx.fillStyle = beamGrad; darkCtx.beginPath(); darkCtx.moveTo(sx, sy);
+darkCtx.arc(sx, sy, beamLen, angle - spread, angle + spread); darkCtx.closePath(); darkCtx.fill();
 }
 }
-// Player Flashlight
-punchLight(
-player.x,
-player.y,
-player.angle,
-player.flashlightOn && player.battery > 0,
-450
-);
-// NPC Guardians' Flashlights
-for (const npc of npcs) {
-if (npc.alive) {
-punchLight(npc.x, npc.y, npc.angle, true, 320);
-}
-}
+punchLight(player.x, player.y, player.angle, player.flashlightOn && player.battery > 0, 450);
+for (const npc of npcs) if (npc.alive) punchLight(npc.x, npc.y, npc.angle, true, 320);
 ctx.drawImage(darkCanvas, 0, 0);
 }
 function render() {
 ctx.clearRect(0, 0, canvas.width, canvas.height);
-if (mode === 'dome_cutscene') {
-drawDomeCutscene();
-return;
-}
-const camX = player.x - canvas.width / 2;
-const camY = player.y - canvas.height / 2;
-ctx.save();
-ctx.translate(-camX, -camY);
-drawMainland();
-ctx.restore();
+if (mode === 'dome_cutscene') { drawDomeCutscene(); return; }
+const camX = player.x - canvas.width / 2, camY = player.y - canvas.height / 2;
+ctx.save(); ctx.translate(-camX, -camY); drawMainland(); ctx.restore();
 drawLighting(camX, camY);
 }
-let lastTime = 0;
+let lastTime = performance.now();
 function loop(timestamp) {
 if (!gameRunning) return;
 const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
 lastTime = timestamp;
-update(dt);
-render();
+update(dt); render();
 requestAnimationFrame(loop);
 }
+resetGame();
+requestAnimationFrame(loop);
